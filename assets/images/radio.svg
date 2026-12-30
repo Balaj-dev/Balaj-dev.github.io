@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" shape-rendering="crispEdges">
+<defs><pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse"><path fill="#665748" d="M0 0h2v1H0z"/></pattern></defs>
+<path fill="#031414" opacity=".8" d="M1 44h50v3H1z"/>
+<path stroke="#071315" stroke-width="3" d="M9 23 19 2"/><path stroke="#b8d1ac" d="M9 23 19 2"/>
+<path fill="#ffe49a" d="M18 1h3v3h-3z"/>
+<path fill="#091719" d="M12 22v-7h2v-2h24v2h2v7h-4v-6H16v6z"/>
+<path fill="#b48345" d="M14 13h24v1H14zM38 15h1v6h-1z"/>
+<path fill="#081417" d="M3 20h46v2h2v21h-2v3H3v-2H1V22h2z"/>
+<path fill="#7d4126" d="M3 22h45v21H3z"/><path fill="#cd7938" d="M4 22h42v19H4z"/>
+<path fill="#ffd87a" d="M4 21h43v2H4zM46 23h2v17h-2z"/>
+<path fill="#2a2422" d="M5 24h39v16H5z"/><path fill="#101b1c" d="M6 25h21v14H6z"/>
+<path fill="url(#mesh)" d="M6 25h21v14H6z"/>
+<path fill="#ba7730" d="M29 25h14v5H29z"/><path fill="#ffd36d" d="M30 26h12v3H30z"/>
+<path stroke="#703322" d="M32 26v1m3-1v3m3-3v1m2-1v1"/>
+<path fill="#0b1316" d="M30 32h5v6h-5zM37 32h6v6h-6z"/>
+<path fill="#9b8262" d="M30 32h4v4h-4zM37 32h5v4h-5z"/><path fill="#fff2ac" d="M31 32h2v1h-2zM38 32h3v1h-3z"/>
+</svg>

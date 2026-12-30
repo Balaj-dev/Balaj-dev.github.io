@@ -1,191 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="theme-color" content="#0e1116">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balaj Mubeen — Backend / Systems / Infrastructure</title>
-<link rel="icon" href="favicon.png">
-<meta name="description" content="Balaj Mubeen — DAE-ICT student building backend, systems, and infrastructure foundations from networking and cybersecurity fundamentals.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Reload at the opening scene. Preserve fresh section links and Back/Forward.
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  addEventListener('pageshow', () => {
+    scrollTo({top: 0, left: 0, behavior: 'instant'});
+    history.scrollRestoration = 'auto';
+  }, {once: true});
+}
+</script>
+<title>Balaj Mubeen · The world I have yet to build</title>
+<meta name="description" content="Balaj Mubeen, a final-year ICT student at CTTI Islamabad, learning in public. Python, Linux, cybersecurity, personal AI and a handheld I made for playing Snake.">
+<meta name="theme-color" content="#081610">
+<link rel="icon" href="assets/images/mark.svg">
+<link rel="preload" as="font" crossorigin href="assets/fonts/inter.woff2" type="font/woff2">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/radio.js" defer></script>
+<script src="js/avatar.js" defer></script>
+<script src="js/main.js" defer></script>
+<script type="module" src="js/night.js"></script>
 </head>
-
-
 <body>
-<div id="certModal" class="modal">
-    <span class="close">&times;</span>
-    <img id="certImage" src="" alt="Certificate">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="boxes" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.14c-3.2.69-3.88-1.35-3.88-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.04 11.04 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.47 4.47 0 0 1 1.18 3.09c0 4.43-2.7 5.4-5.26 5.69.42.35.78 1.06.78 2.14v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Zm1.2 7.9v10h3.1v-10Zm1.55-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.55 5v10h3.1v-5c0-1.33.25-2.59 1.84-2.59 1.57 0 1.59 1.48 1.59 2.68v4.91h3.1V13.9c0-2.69-.57-4.74-3.72-4.74a3.3 3.3 0 0 0-2.95 1.62h-.04V9.4Z" fill-rule="evenodd"/></symbol>
+<symbol id="instagram" viewBox="0 0 24 24"><rect x="2.3" y="2.3" width="19.4" height="19.4" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.7" cy="6.4" r=".7" fill="currentColor"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to projects</a>
+<main>
+<section class="journey" id="start" aria-label="BALAJ — The world I have yet to build">
+<div class="theatre">
+<div id="world">
+<div id="scene">
+<img src="assets/images/hills.png" alt="The Margalla Hills above Islamabad and Faisal Mosque at night, in pixel art" fetchpriority="high" width="1672" height="941">
+<div class="valley" aria-hidden="true"><div></div></div>
+<button id="radio" aria-label="Cliff radio" title="Cliff radio"><img src="assets/images/radio.svg" alt=""><i></i><span class="radio-hint" aria-hidden="true"><span>play song</span><svg viewBox="0 0 76 46"><path d="M72 3C68 35 20 13 5 41m0-14L4 42l15-3"/></svg></span></button>
+<div class="ledge" aria-hidden="true"><div class="lamp"></div></div>
+</div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="traveler">
+<img width="1024" height="1536" src="assets/images/balaj.png" alt="A pixel character sitting on the cliff with his laptop" fetchpriority="high">
+<div class="screenlight"></div>
+
+</div>
+</div>
+<div id="cover">
+<div class="title" aria-label="BALAJ — The world I have yet to build">
+<div class="name">BALAJ</div>
+<div class="over"><i></i>The world I have yet to build<i></i></div>
+</div>
+<button class="enterStory" type="button">Scroll to begin<svg viewBox="0 0 18 11"><path fill="currentColor" stroke="none" d="M0 0h4v3h3v3h4V3h3V0h4v4h-3v3h-3v3H6V7H3V4H0z"/></svg></button>
+<button class="bypass">Skip intro <kbd>Esc</kbd></button>
+<button class="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-linecap="square" stroke-width="4"/></svg></button>
+</div>
+<canvas id="machine" aria-hidden="true"></canvas>
+<div id="laptop" inert>
+<div class="display">
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Balaj home"><img src="assets/images/mark.svg" width="32" height="32" alt="">balaj.dev<span>_</span></a>
+<nav aria-label="Page sections" id="nav"><a href="#about">about</a><a href="#work">projects</a><a href="#roadmap">roadmap</a><a href="#contact">contact</a></nav>
+<button class="hamb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+<div class="wrap stage">
+<div class="hello">
+<div class="prompt"><span>$</span> whoami<i></i></div>
+<h1>Hey, I’m <em>Balaj.</em></h1>
+<p>Final-year ICT student at <strong>CTTI Islamabad</strong>, learning in public. Curious about how software works <strong>beneath the surface.</strong></p>
+<div class="actions"><a class="say" href="mailto:mbalajmubeen@gmail.com"><svg viewBox="0 0 20 16"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 1h20v14H0zm2 2v1h2v2h2v2h2v2h4V8h2V6h2V4h2V3H2zm0 3v7h16V6h-2v2h-2v2h-2v2H8v-2H6V8H4V6z"/></svg>Say hi!</a>
+<div class="social">
+<a aria-label="GitHub" href="https://github.com/Balaj-dev" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/in/balaj-mubeen-553242216/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg></a>
+<a aria-label="Instagram" href="https://www.instagram.com/balaj_mubeen/" target="_blank" rel="noopener"><svg><use href="#instagram"/></svg></a>
+</div>
+</div>
 </div>
 
-<header>
-  <nav class="wrap">
-    <div class="brand"><span class="dot"></span>balaj.dev</div>
-    <div class="navlinks">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
-
-<main class="wrap">
-
-  <section class="hero" style="border-top:none;padding-top:88px;">
-    <div>
-      <div class="eyebrow">BALAJ MUBEEN — PYTHON / BACKEND / CYBERSECURITY</div>
-      <h1>Curious about how software works <span class="accent">beneath</span> the surface.</h1>
-      <p>Building backend systems, one layer at a time.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#work">View work</a>
-        <a class="btn btn-ghost" href="mailto:mbalajmubeen@gmail.com">Say hi 👋</a>
-      </div>
-    </div>
-
-    <div class="stack">
-      <span class="label-top">// self-directed roadmap</span>
-      <div class="node-line"></div>
-      <div class="node done"><span class="pt"></span><span>Linux</span></div>
-      <div class="node done"><span class="pt"></span><span>Networking</span></div>
-      <div class="node done"><span class="pt"></span><span>Python</span></div>
-      <div class="node now"><span class="pt"></span><span>JavaScript</span></div>
-      <div class="node now"><span class="pt"></span><span>React</span></div>
-      <div class="node todo"><span class="pt"></span><span>Kubernetes</span></div>
-      <div class="node todo"><span class="pt"></span><span>Rust</span></div>
-      <div class="node todo"><span class="pt"></span><span>Cloud</span></div>
-      <div class="node todo"><span class="pt"></span><span>LoRA / QLoRA Fine-Tuning</span></div>
-      <div class="node todo"><span class="pt"></span><span>RAG &amp; Personalized AI Systems</span></div>
-    </div>
-  </section>
-
-  <section id="whoami">
-    <div class="sec-head">
-      <div class="idx mono">01</div>
-      <h2 class="reveal"><span style="color: var(--accent);">/ </span>whoami</h2>
-    </div>
-    <div class="whoami-grid">
-      <div class="ascii-frame reveal">
-        <img class="ascii-photo" src="image.png" alt="ASCII-art rendered portrait of Balaj Mubeen">
-      </div>
-      <div class="whoami-info reveal">
-        <pre class="terminal-block">$ whoami
-&gt; Balaj Mubeen
-&gt; student — DAE in ICT, CTTI Islamabad
-&gt; focus — Python, backend engineering, cybersecurity
-&gt; next  — AI systems: fine-tuning, RAG, personalization</pre>
-        <p>Currently a student, learning in public. Most of what's here is a work in progress by design — the roadmap above is real, and so is the pace: fundamentals first, one layer at a time, no shortcuts through the parts that are supposed to be hard.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="sec-head">
-      <div class="idx mono">02</div>
-      <h2 class="reveal"><span style="color: var(--accent);">/ </span>Interest</h2>
-    </div>
-    <div class="about-grid">
-      <p class="reveal">Started the same place a lot of us do — Linux, networking fundamentals, the cybersecurity rabbit hole. Somewhere in there, the part that actually stuck wasn't breaking systems, it was <strong>understanding how they're built</strong>: how components talk to each other, where the boundaries should sit, what breaks first under load.</p>
-      <p class="reveal">That's the pivot in progress now — from a cybersecurity-first identity toward backend, systems, and infrastructure engineering. The security foundation isn't gone, it's just doing what a foundation should: staying underneath, holding everything else up.</p>
-    </div>
-    <div class="lab-line reveal">
-      <span class="k">$</span> uptime — Linux home lab, an old PC repurposed for hands-on networking and security practice. Still running.
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <div class="idx mono">03</div>
-      <h2 class="reveal"><span style="color: var(--accent);">/ </span>Credentials</h2>
-    </div>
-    <div class="certs reveal">
-  <span class="cert-item" data-cert="google">
-    Google Cybersecurity Professional Certificate ↗
-</span>
-
-<span class="cert-item" data-cert="ibm">
-    IBM Linux System Administration Certificate ↗
-</span>
-
-  <span>
-    Cisco Network Fundamentals — 120/150
-  </span>
+<div class="station">
+<div class="note" aria-hidden="true">open terminal<svg viewBox="0 0 76 46"><path d="M72 3C68 35 20 13 5 41m0-14L4 42l15-3"/></svg></div>
+<div class="rig">
+<img class="desk" src="assets/images/desk.png" alt="An illustrated Linux PC with a Pakistan sticker, books, and a cup of tea" width="1536" height="1024">
+<button class="screen launch" aria-label="Open Balaj’s interactive terminal" aria-haspopup="dialog">
+<img src="assets/images/portrait.png" alt="Balaj Mubeen in ASCII" width="922" height="922"><canvas id="matrix" width="922" height="922" aria-hidden="true"></canvas><span class="scan"></span><span class="enter">$_</span>
+</button>
+<button class="keyboard launch" aria-label="Open terminal with the keyboard" tabindex="-1"></button>
+<button class="power" title="Switch monitor off" aria-label="Switch monitor off"></button>
+<div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 
-<p class="cert-note mono">// Click a credential to preview the certificate.</p>
-  </section>
+</div>
+</div><div class="insidefoot wrap"><span class="local"><svg viewBox="0 0 16 16"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 0h6v1h2v2h1v6h-1v2h-2v2h-1v2H6v-2H5v-2H3V9H2V3h1V1h2zm0 4v4h6V4z"/></svg>Islamabad, PK <i></i> <time></time></span>
 
-  <section id="work">
-    <div class="sec-head">
-      <div class="idx mono">04</div>
-      <h2 class="reveal"><span style="color: var(--accent);">/ </span>Work</h2>
-    </div>
-    <div class="projects">
+<a href="#work">view projects</a></div></div></div></div><div id="home" tabindex="-1"></div></section>
+<div class="pages wrap">
+<section id="about" class="reveal">
+<div class="bio"><h2><span>/</span> about me</h2>
+<p>I’m <strong>Balaj Mubeen</strong>, 18, in my final year of a DAE in ICT. I love learning new things, and I love writing the code myself. <strong>Python</strong> is where I’m most comfortable.</p>
+<p>I started where a lot of us do — Linux, networking fundamentals, the cybersecurity rabbit hole. Somewhere in there I got curious about how servers talk to each other. How does one find the other? How does it know who’s on the other end?</p>
+<p>I want to take an idea all the way from a rough sketch to something people can use. I’m as interested in brainstorming and planning the software as I am in coding it, deploying it and learning how to run and secure the infrastructure behind it.</p>
+<p>I love digging into research. One question keeps pulling me back to machine learning. If I want a personal AI to remember me, what should I teach the model and what should it look up in my notes?</p>
+<p>Off the keyboard, I’m usually gaming, trail riding, or reading about military history, patterns in warfare and the politics behind a change of government.</p></div>
+<div class="craft">
+<button id="avatar" type="button" aria-label="Balaj’s portrait. Hover, tap or press Enter to reveal alternating forms.">
+<canvas width="640" height="640" aria-hidden="true"></canvas>
+<span class="avatar-tip" aria-hidden="true"><span>hover me</span><svg viewBox="0 0 76 46"><path d="M72 3C68 35 20 13 5 41m0-14L4 42l15-3"/></svg></span>
+</button>
+<h3>THE CRAFTMAN</h3><p>I like being able to open a file, point to a few lines I wrote and explain what they do, why I wrote them that way and what I’d change now.</p></div></section>
+<section id="work">
+<h2 class="reveal"><span>/</span> projects</h2>
+<div class="ethos reveal"><p>Most of what’s here is a work in progress by design. I’m taking it at my own pace — fundamentals first, one layer at a time, no shortcuts through the parts that are supposed to be hard.</p></div>
+<article class="feature reveal" id="rizqlink">
+<div class="feature-copy">
+<small>CTTI · Final-year project · Team lead</small>
+<h3>RizqLink</h3>
+<div class="milestone"><meter value="80" min="0" max="100" aria-label="Estimated completion">80%</meter>In progress · ~80%</div>
+<p>A wedding hall has 40 plates of biryani left over. A family has two plates of salan. We’re building one app for both, so nearby families, madrasas and orphanages can find the food in time.</p>
+<p>I’m leading our final-year project at CTTI. We’ve kept the pickup address private until the donor chooses a receiver. That person gets the address and a four-digit pickup code. Everyone else gets a “claimed” alert.</p>
+<small>Flutter · Dart · Firebase · Cloud Functions</small>
+</div>
+<div class="gallery" role="group" aria-label="RizqLink prototype">
+<div class="shots"><button type="button" aria-label="Enlarge choose a role"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-2.png" alt="Choose a role"><span>01 / Choose a role</span></button>
+<button type="button" aria-label="Enlarge post surplus food"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-3.png" alt="Post surplus food"><span>02 / Post surplus food</span></button>
+<button type="button" aria-label="Enlarge confirm the donation"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-4.png" alt="Confirm the donation"><span>03 / Confirm the donation</span></button>
+<button type="button" aria-label="Enlarge nearby alerts"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-5.png" alt="Nearby alerts"><span>04 / Nearby alerts</span></button>
+<button type="button" aria-label="Enlarge find a meal"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-6.png" alt="Find a meal"><span>05 / Find a meal</span></button>
+<button type="button" aria-label="Enlarge map view"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-7.png" alt="Map view"><span>06 / Map view</span></button>
+<button type="button" aria-label="Enlarge choose a receiver"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-8.png" alt="Choose a receiver"><span>07 / Choose a receiver</span></button>
+<button type="button" aria-label="Enlarge pickup code"><img width="1254" height="2616" loading="lazy" src="assets/images/rizqlink/rizq-9.png" alt="Pickup code"><span>08 / Pickup code</span></button>
+</div>
+<div class="photo-controls"><span class="counter" aria-live="polite"></span><button class="prev" aria-label="Previous prototype screen">←</button><button class="next" aria-label="Next prototype screen">→</button></div>
+</div></article>
+<div class="catalog">
+<nav class="index" aria-label="Five nations">
+<a href="#handheld" data-crest="play">Creativity &amp; spirit</a>
+<a href="#architecture" data-crest="arch">System design</a>
+<a href="#blip" data-crest="ai">AI &amp; automation</a>
+<a href="#network" data-crest="net">Networking</a>
+<a href="#security" data-crest="shield">Cybersecurity</a>
+</nav>
+<div class="entries">
+<article id="handheld" class="reveal">
+<h3>ESP32 handheld</h3>
+<p>I built a handheld console with an OLED display and a keypad, then wrote a small OS for it. It runs Snake and Tetris and remembers where you left off.</p>
+<small>ESP32 · Embedded systems · Save states</small>
+<div class="save-demo"><div><h4>Try a save state</h4><p>A browser sketch of the idea. Move the square to the star. Save a position, move again, then load it back.</p>
+<div class="save-buttons"><button id="save">Save</button><button id="load" disabled>Load</button></div><output id="saved" aria-live="polite"></output></div>
+<div class="device"><canvas width="128" height="80" id="oled" tabindex="0" aria-label="Grid game. Move the square with your arrow keys."></canvas>
+<div class="pad"><button data-go="Up" aria-label="Up">W</button><button data-go="Left" aria-label="Left">A</button><button data-go="Down" aria-label="Down">S</button><button data-go="Right" aria-label="Right">D</button></div></div></div>
+</article>
+<article class="reveal" id="architecture">
+<div><h3>Crypto Toolkit</h3><p>A unified developer toolkit inspired by CyberChef and OpenSSL. I put encoding, hashing, encryption, key generation and file integrity checks behind one shared Python engine, with a CLI and a local Flask interface.</p>
+<small>Python · Flask · cryptography</small>
+<div class="projectlinks"><a href="https://github.com/Balaj-dev/crypto-toolkit" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a><button class="try" aria-expanded="false" aria-controls="base64">Try Base64</button></div>
+<div class="lab" id="base64" hidden><label for="plain">A little encoding demo</label><input id="plain" maxlength="180" value="Hello from Islamabad!" autocomplete="off"><output for="plain" id="encoded"></output><span>Base64 · encoded in your browser</span></div>
+</div></article>
 
-      <div class="card reveal">
-        <div>
-          <div class="role">Featured</div>
-          <h3><a href="https://github.com/Balaj-dev/crypto-toolkit" target="_blank" rel="noopener">Crypto Toolkit ↗</a></h3>
-        </div>
-        <div>
-          <p>A unified developer toolkit inspired by CyberChef and OpenSSL — encoding, hashing, encryption, key generation, and file-integrity utilities behind one shared processing engine, exposed through both a CLI and a local web interface.</p>
-          <div class="tags">
-            <span>Python</span><span>Flask</span><span>cryptography</span><span>CLI</span><span>Web UI</span>
-          </div>
-        </div>
-      </div>
+<article id="blip" class="reveal"><h3>Blip Link <small>planned</small></h3>
+<p>A desktop AI companion I’m planning around Rocky, a little animated character you can click to chat with or call up with a global hotkey. I want to use this project to learn Electron, React and the JavaScript ecosystem.</p>
+<small>Planned stack · Electron · React · Python</small>
+<div class="projectlinks"><button class="ping"><span>&gt;_</span> ping rocky</button></div></article>
+<article id="network" class="reveal"><h3>Linux home lab</h3>
+<p>I turned an old PC into a Linux home lab for hands-on networking and cybersecurity practice. It’s still running. It’s also where I can break connectivity with one configuration change and work backwards to find the mistake.</p><small>Linux · Networking · Security</small></article>
+<article id="security" class="reveal">
+<div><h3>Password Analyzer</h3><p>A standalone tool for evaluating password strength and exposing common weaknesses. It runs locally in Flask and checks for common passwords alongside length and complexity.</p>
+<small>Python · Flask · Security</small>
+<div class="projectlinks"><a href="https://github.com/Balaj-dev/Password_analyser" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a></div>
+</div></article>
 
-      <div class="card reveal">
-        <div>
-          <div class="role">Project</div>
-          <h3><a href="#" target="_blank" rel="noopener">Password Analyzer ↗</a></h3>
-        </div>
-        <div>
-          <p>A tool for evaluating password strength and exposing common weaknesses — built as a focused, standalone piece of the broader security toolkit.</p>
-          <div class="tags">
-            <span>Python</span><span>Security</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <div>
-          <div class="role">Project</div>
-          <h3><a href="#" target="_blank" rel="noopener">Blip Link ↗</a></h3>
-        </div>
-        <div>
-          <span class="status-active"><span class="blink"></span>Active development</span>
-          <p style="margin-top:12px;">A desktop AI companion app built around Rocky, an on-screen animated character with click-to-chat and a global hotkey. Currently the vehicle for learning the JavaScript ecosystem — Electron, React, and everything around them.</p>
-          <div class="tags">
-            <span>Electron</span><span>React</span><span>Python</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-inner">
-      <h2 class="reveal"><span style="color: var(--accent);">/ </span>Let's talk systems.</h2>
-      <div class="contact-links reveal">
-         <a href="https://www.instagram.com/balaj_mubeen/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://github.com/Balaj-dev" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/balaj-mubeen-553242216/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
+</div></div>
+</section>
+<section id="roadmap" class="reveal"><h2><span>/</span> my roadmap</h2>
+<div class="route"><div><h3>Foundations</h3><p>Linux, networking, operating systems, and Python</p></div>
+<div class="now"><h3>On my desk</h3><p>RizqLink in Flutter and Firebase, alongside JavaScript and Node.js</p></div>
+<div><h3>Next</h3><p>Docker, system design, Kubernetes, Rust, and cloud infrastructure</p></div>
+<div><h3>Parallel track</h3><p>Machine learning fundamentals, language models, LoRA and QLoRA fine-tuning, and retrieval-augmented generation (RAG)</p></div></div>
+<p class="aim">Long term, I want to build personal AI that understands its owner and keeps their data under their control. My current test bench is a 2019 Intel MacBook Pro.</p>
+<p class="aim"><strong>PHANTOM</strong> is a cybersecurity research idea I’m exploring. Could a decoy network help defenders spot an intrusion early and learn what the intruder is after while keeping real machines isolated?</p></section>
+<section id="credentials" class="reveal">
+<h2><span>/</span> credentials</h2>
+<div class="credentials"><button data-cert="google">Google Cybersecurity Professional Certificate<span>view</span></button><button data-cert="ibm">IBM Linux System Administration Certificate<span>view</span></button><div>AWS Foundations of Prompt Engineering</div><div>Cisco Network Fundamentals<span>120 / 150</span></div></div>
+</section>
+<section id="contact" class="reveal">
+<h2><span>/</span> let’s talk systems.</h2>
+<p>Want to research something together? I’m in. Send me a paper you’ve been thinking about, a project idea, or a question you can’t quite leave alone.</p>
+<div class="address"><a href="mailto:mbalajmubeen@gmail.com">mbalajmubeen@gmail.com</a><button aria-label="Copy email address" class="copy" title="Copy email address"><svg><use href="#copy"/></svg></button></div>
+</section>
+<footer><span>© 2026 Balaj Mubeen</span><a href="#start">replay intro</a></footer>
+</div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Balaj Mubeen</span>
-    <span>built layer by layer</span>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+<audio id="soundtrack" preload="none" loop src="assets/audio/loser.mp3"></audio>
+<button type="button" id="stop-song" hidden><span aria-hidden="true"></span>Stop song</button>
+<dialog id="viewer" aria-label="RizqLink prototype screens">
+<div class="dialog-head"><span>RizqLink</span><button class="dismiss" aria-label="Close prototype"><svg><use href="#close"/></svg></button></div>
+<img alt=""><div class="photo-controls"><span class="counter" aria-live="polite"></span><button class="prev" aria-label="Previous image">←</button><button class="next" aria-label="Next image">→</button></div></dialog>
+<dialog id="console" aria-label="Portfolio terminal">
+<div class="dialog-head"><span><svg><use href="#terminal"/></svg>balaj@homelab:~</span><button class="dismiss" aria-label="Close terminal"><svg><use href="#close"/></svg></button></div>
+<div class="console-body"><p>Portfolio shell · Type <b>help</b> or try a command.</p><div class="shortcuts"></div><div id="output" role="log" aria-live="polite"></div><form autocomplete="off"><label for="command">~ $</label><input id="command" autocapitalize="none" spellcheck="false" aria-label="Terminal command" autofocus maxlength="100"><button>Run</button></form></div>
+</dialog>
+<dialog id="certificate" aria-label="Certificate preview"><div class="dialog-head"><span>Certificate</span><button class="dismiss" aria-label="Close preview"><svg><use href="#close"/></svg></button></div><img alt="Certificate"></dialog>
+<div role="status" id="toast"></div>
+</body></html>
