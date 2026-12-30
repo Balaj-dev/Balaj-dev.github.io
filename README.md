@@ -37,4 +37,4 @@ Before publishing, confirm you have permission to distribute the recording. Audi
 
 ## Interactive portrait
 
-The About portrait uses js/avatar.js and the Traveller PNG and two suit reference JPEGs in assets/images. The soft reveal follows the pointer at a fixed radius anywhere on the portrait. The mouse reveals Iron Man on the first entry and Spider-Man on the next. On touch screens the visible portrait cycles every 1.5 seconds from Balaj to Spider-Man to Iron Man. Tap to pause or resume. With reduced motion or site motion paused, tap to advance manually.
+The About portrait uses js/avatar.js and My avatar PNG and two suit reference JPEGs in assets/images. The soft reveal follows the pointer at a fixed radius anywhere on the portrait. The mouse reveals Iron Man on the first entry and Spider-Man on the next. On touch screens the visible portrait cycles every 1.5 seconds from Balaj to Spider-Man to Iron Man. Tap to pause or resume. With reduced motion or site motion paused, tap to advance manually.
