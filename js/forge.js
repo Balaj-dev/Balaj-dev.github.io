@@ -140,6 +140,24 @@
   let p=-1, hovering=false, held=false, fade=0, pulse=-500, x=440, y=210;
   let visible=false, loaded=false, frame=0, changed=true, previous=0;
   const still=()=>reduced.matches || document.body.classList.contains('paused');
+  let onScreen=false, timer=0, thor=false;
+  const automatic=()=>touch.matches && !still();
+  function syncCycle(){
+    const active=automatic() && onScreen && visible && loaded && !document.hidden && !stage.inert;
+    if(active && !timer){
+      timer=setInterval(()=>{
+        thor=!thor;
+        pulse=performance.now();
+        request();
+      },1500);
+    }else if(!active && timer){
+      clearInterval(timer);
+      timer=0;
+      thor=false;
+      fade=0;
+      pulse=-500;
+    }
+  }
   function request(){
     if(visible && !frame)frame=requestAnimationFrame(render);
   }
@@ -159,11 +177,13 @@
     panels.inert=cover<.995;
     stage.inert=cover>=.995 && !still();
     stage.style.visibility=cover>=1 && !still()?'hidden':'visible';
+    syncCycle();
     if(!loaded)return;
     const progress=still()?1:ease(clamp((pin-box.top+innerHeight*.15)/(pull+innerHeight*.14)));
     const show= ease(clamp((progress-.48)/.48));
     const motion=still()?0:Math.max(0,1-(now-pulse)/220);
-    const target=hovering || held ? 1:0;
+    const auto=automatic();
+    const target=Number(auto ? thor : hovering || held);
     const delta=Math.min(40,now-previous);
     previous=now;
     fade=still()?target:clamp(fade+(target?1:-1)*delta/145);
@@ -173,7 +193,7 @@
       stage.style.setProperty('--p',p);
       stage.style.setProperty('--show',show);
       for(const a of links)a.inert=show<.6;
-      tip.textContent=p<.65?'Scroll to pull ↓':held?'Show Balaj':touch.matches?'Tap to reveal':'Hover to reveal';
+      tip.textContent=p<.65?'Scroll to pull ↓':auto?'Scroll for projects ↓':held?'Show Balaj':touch.matches?'Tap to reveal':'Hover to reveal';
       const hands=pose(base,0,p);
       pose(hero,1,p);
       charge(base,0,p);charge(hero,1,p);
@@ -201,7 +221,7 @@
       blend.clearRect(0,0,size,size);
       if(motion>0){
         for(let row=0;row<size;row+=8){
-          const offset=Math.round(Math.sin(row*42+Math.floor(now/34))**9*motion*9)*4;
+          const offset=Math.round(Math.sin(row*42+Math.floor(now/34))**9*motion*(auto?5:9))*4;
           blend.drawImage(hero.canvas,0,row,size,8,offset,row,size,8);
         }
       }else blend.drawImage(hero.canvas,0,0);
@@ -211,7 +231,7 @@
         mask.addColorStop(offset,'rgba(0,0,0,'+alpha*fade+')');
       for(const [g,mode] of [[ink,'destination-out'],[blend,'destination-in']]){
         g.globalCompositeOperation=mode;
-        g.fillStyle=held?'rgba(0,0,0,'+fade+')':mask;
+        g.fillStyle=(auto || held)?'rgba(0,0,0,'+fade+')':mask;
         g.fillRect(0,0,size,size);
         g.globalCompositeOperation='source-over';
       }
@@ -223,7 +243,7 @@
   }
 
   function move(e){
-    if(e.pointerType!=='mouse')return;
+    if(automatic() || e.pointerType!=='mouse')return;
     const box=canvas.getBoundingClientRect();
     hovering=true;
     x=(e.clientX-box.left)*size/box.width;
@@ -239,15 +259,34 @@
   actor.addEventListener('pointerenter',move);
   actor.addEventListener('pointermove',move);
   actor.addEventListener('pointerleave',()=>{hovering=false;request()});
-  actor.addEventListener('click',e=>{if(!e.detail || !hovering)toggle(!held)});
+  actor.addEventListener('click',e=>{if(!automatic() && (!e.detail || !hovering))toggle(!held)});
   actor.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
   const refresh=()=>{changed=true;request()};
   addEventListener('scroll',request,{passive:true});
   new ResizeObserver(refresh).observe(stage);
-  new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});
-  reduced.addEventListener('change',refresh);
+  new MutationObserver(mode).observe(document.body,{attributes:true,attributeFilter:['class']});
+  function mode(){
+    held=hovering=false;
+    actor.disabled=automatic();
+    actor.style.cursor=automatic()?'default':'pointer';
+    actor.setAttribute('aria-label',automatic()?'Balaj and Thor alternate at the forge':'Reveal Thor');
+    if(automatic())actor.removeAttribute('aria-pressed');
+    else actor.setAttribute('aria-pressed','false');
+    syncCycle();
+    refresh();
+  }
+  touch.addEventListener('change',mode);
+  reduced.addEventListener('change',mode);
+  document.addEventListener('visibilitychange',()=>{syncCycle();request()});
+  new IntersectionObserver(([entry])=>{
+    onScreen=entry.isIntersecting && entry.intersectionRatio>=.25;
+    syncCycle();
+    request();
+  },{threshold:[0,.25]}).observe(actor);
+  mode();
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
+    syncCycle();
     if(visible){
       if(!sheet.src)sheet.src='assets/images/forge-skins.png';
       refresh();
