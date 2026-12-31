@@ -1,0 +1,61 @@
+#forge{--height:min(47vw,74svh);--pin:calc((100svh - var(--height)) / 2);--pull:84svh;--travel:72svh;position:relative;isolation:isolate;overflow-x:clip}
+.forge-stage{height:var(--height);position:sticky;top:var(--pin);isolation:isolate;overflow:hidden;background:#061210;--p:0;--show:0}
+.forge-art,.forge-gear,.forge-stage::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.forge-art{object-fit:cover;object-position:center 86%;opacity:calc(.52 + .48 * var(--p))}
+.forge-stage::after{content:"";background:linear-gradient(#061210,transparent 12%,transparent 73%,#061210 100%);z-index:1}
+.forge-stage canvas{image-rendering:pixelated}
+.forge-actor{position:absolute;bottom:11.5%;height:min(75%,87vw);aspect-ratio:1;left:50%;translate:-50% 0;touch-action:pan-y;cursor:pointer;z-index:2}
+.forge-actor canvas{display:block;width:100%;height:100%}
+.forge-tip,.forge-link{position:absolute;z-index:3}
+.forge-tip{bottom:3%;left:50%;translate:-50% 0;font:1.35rem/1 var(--type);color:var(--gold);text-shadow:0 2px 2px #000;white-space:nowrap;pointer-events:none}
+.forge-link{bottom:12%;font:400 min(3.25vw,5.4svh)/1 var(--type);text-shadow:0 3px 3px #00100b;background:linear-gradient(90deg,#021411f5,#021411ba,transparent);padding:.42em .9em .48em .45em;border-left:3px solid var(--gold);opacity:var(--show);transform:translateX(calc(var(--dir) * (1 - var(--show)) * 120%))}
+.forge-link small{display:block;color:var(--gold);font:.85rem/1.6 var(--mono);margin-bottom:4px}
+.forge-left{--dir:-1;left:5%}
+.forge-right{--dir:1;right:5%;text-align:right;background:linear-gradient(-90deg,#021411f5,#021411ba,transparent);padding-inline:.9em .45em;border-left:none;border-right:3px solid var(--gold)}
+.forge-link:hover{color:var(--gold)}
+@media(max-width:760px) and (orientation:portrait){
+  #forge{--height:min(119vw,66svh)}
+  .forge-art,.forge-gear{height:84%}
+  .forge-actor{height:63%;bottom:25.66%}
+  .forge-stage::after{background:linear-gradient(#061210,transparent 13%,transparent 60%,#061210 84%)}
+  .forge-link{font-size:5.3vw;bottom:8%;padding:.16em .35em}
+  .forge-link small{font-size:clamp(.67rem,2.8vw,.83rem)}
+  .forge-left{left:3%}.forge-right{right:3%}
+  .forge-tip{bottom:1%;font-size:1.1rem}
+}
+/* Keep the original full-width stage pinned until the panels meet. */
+.forge-panels{position:relative;z-index:4;display:grid;grid-template-columns:1fr 1fr;margin-top:calc(var(--pull) - var(--height));padding-top:var(--travel);--slide:100%;--offset:0px}
+.forge-panels article{display:flex;min-width:0;border:0;padding:0;scroll-margin-top:calc(0px - var(--bar))}
+.forge-panel{--tone:var(--gold);--side:-1;display:flex;align-items:center;width:100%;min-width:0;min-height:100svh;padding:clamp(42px,7svh,100px) clamp(32px,5vw,110px);transform:translate(calc(var(--side)*var(--slide)),var(--offset));background:radial-gradient(ellipse at 0 0,#382b17,transparent 62%),#121711;border-block:1px solid #eec16a45;border-right:1px solid #eec16a66}
+#handheld .forge-panel{--side:1;--tone:var(--accent);background:radial-gradient(ellipse at 100% 0,#143a2a,transparent 65%),#061b16;border-color:#91dd9540;border-right:none}
+.panel-copy{width:min(100%,560px);margin-inline:auto;min-width:0}
+.panel-kind{color:var(--tone);margin:0 0 1.2em;display:flex;gap:1em;align-items:center}
+.panel-kind:after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+.panel-copy h3{font:400 clamp(3rem,5.4vw,6.8rem)/.95 var(--type);letter-spacing:0}
+.panel-copy p{margin-top:1em;color:#d0dbd2;line-height:1.65}
+.panel-copy .projectlinks :is(a,button),.panel-copy .lab label{color:var(--tone)}
+.panel-copy .projectlinks :is(a,button):hover{color:white}
+.panel-copy .lab{padding:1.2rem;background:#080f0d;border-left:2px solid var(--gold);grid-template-columns:minmax(0,1fr)}
+.panel-copy input{min-width:0;width:100%}
+.panel-copy .save-demo{grid-template-columns:minmax(0,1fr) min(45%,210px);gap:1.4rem;padding:0;border:none}
+.panel-copy .save-demo p{font-size:.94rem}
+.panel-copy .device{width:100%;padding:12px}
+.panel-copy .save-buttons{gap:14px;flex-wrap:wrap}
+@media(max-width:1000px){.forge-panel{padding-inline:3vw}.panel-copy .save-demo{gap:12px}.panel-copy .device{padding:8px}}
+@media(max-width:760px){
+  .forge-panels{grid-template-columns:1fr}
+  .forge-panel{min-height:50svh;padding:36px 6vw;border-right:none}
+  .panel-copy h3{font-size:clamp(2.4rem,10vw,3.8rem)}
+  .panel-copy p,.panel-copy .save-demo p{font-size:.93rem;line-height:1.5}
+  .panel-copy small{font-size:.8rem;margin-top:12px}
+  .panel-copy .panel-kind{margin:0 0 12px}
+  .panel-copy .lab{padding:.8rem;gap:6px}
+}
+@media(max-width:365px){.panel-copy .save-demo{grid-template-columns:1fr}.panel-copy .device{width:185px}}
+@media(prefers-reduced-motion:reduce){#forge{--pull:var(--height);--travel:0px}.forge-stage{position:relative;top:0}}
+body.paused #forge,#forge.no-art{--pull:var(--height);--travel:0px}
+body.paused .forge-stage{position:relative;top:0}
+#forge.no-art .forge-stage{visibility:hidden!important;position:absolute}
+/* The transparent scroll runway must not intercept the avatar hover. */
+.forge-panels{pointer-events:none}
+.forge-panels:not([inert]) .forge-panel{pointer-events:auto}

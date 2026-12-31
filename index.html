@@ -22,6 +22,8 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
 <link rel="stylesheet" href="css/style.css">
 <script src="js/radio.js" defer></script>
 <script src="js/avatar.js" defer></script>
+<script src="js/forge.js" defer></script>
+<link rel="stylesheet" href="css/forge.css">
 <script src="js/main.js" defer></script>
 <script type="module" src="js/night.js"></script>
 </head>
@@ -40,7 +42,7 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
 </svg>
 <a class="skip" href="#work">Skip to projects</a>
 <main>
-<section class="journey" id="start" aria-label="BALAJ — The world I have yet to build">
+<section class="journey" id="start" aria-label="BALAJ. The world I have yet to build">
 <div class="theatre">
 <div id="world">
 <div id="scene">
@@ -57,7 +59,7 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
 </div>
 </div>
 <div id="cover">
-<div class="title" aria-label="BALAJ — The world I've yet to build">
+<div class="title" aria-label="BALAJ. The world I have yet to build">
 <div class="name">BALAJ</div>
 <div class="over"><i></i>The world I have yet to build<i></i></div>
 </div>
@@ -106,11 +108,11 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
 <div class="pages wrap">
 <section id="about" class="reveal">
 <div class="bio"><h2><span>/</span> about me</h2>
-<p>I’m <strong>Balaj Mubeen</strong>, 18, in my final year of a DAE in ICT. I love learning new things, and I love writing the code myself. <strong>Python</strong> is where I’m most comfortable.</p>
-<p>I started where a lot of us do — Linux, networking fundamentals, the cybersecurity rabbit hole.  Somewhere in there, the part that actually stuck wasn't breaking systems, it was understanding how they're built: how components talk to each other, where the boundaries should sit, what breaks first under load.
+<p>I’m <strong>Balaj Mubeen</strong>, 18, in my final year of a DAE in ICT. I like learning new things and writing the code myself. <strong>Python</strong> is where I’m most comfortable.</p>
+<p>Like a lot of us, I started with Linux and networking fundamentals, then fell down the cybersecurity rabbit hole. Somewhere along the way, I got curious about how systems are built, how the components talk to each other, where the boundaries should sit and what breaks first under load.
 
-That's the pivot in progress now — from a cybersecurity-first identity toward backend, systems, infrastructure and engineering. The security foundation isn't gone, it's just doing what a foundation should: staying underneath, holding everything else up. I’m as interested in brainstorming and planning the software as I am in coding it, deploying it and learning how to run and secure the infrastructure behind it.</p>
-<p>I love digging into research papers and stuff</p>
+I’m now exploring backend engineering, systems and infrastructure. What I learned from cybersecurity still shapes how I approach all three. I’m as interested in brainstorming and planning the software as I am in coding it, deploying it and learning how to run and secure the infrastructure behind it.</p>
+<p>I like digging into research papers.</p>
 <p>Off the keyboard, I’m usually gaming, trail riding, or reading about military history, patterns in warfare and the politics behind a change of government.</p></div>
 <div class="craft">
 <button id="avatar" type="button" aria-label="Balaj’s portrait. Hover, tap or press Enter to reveal alternating forms.">
@@ -118,9 +120,11 @@ That's the pivot in progress now — from a cybersecurity-first identity toward 
 <span class="avatar-tip" aria-hidden="true"><span>hover me</span><svg viewBox="0 0 76 46"><path d="M72 3C68 35 20 13 5 41m0-14L4 42l15-3"/></svg></span>
 </button>
 <h3>THE CRAFTMAN</h3><p> I think of all CS disciplines as each is a different bending element. I’m learning my way around all the CS related fields, with the goal to be specialized like the Avater:Master of all Elements. Sounds weird Right, but this the analogy I like to use.</p></div></section>
+</div>
 <section id="work">
+<div class="pages wrap projects-intro">
 <h2 class="reveal"><span>/</span> projects</h2>
-<div class="ethos reveal"><p>Most of what’s here is a work in progress by design. I’m taking it at my own pace — fundamentals first, one layer at a time, no shortcuts through the parts that are supposed to be hard.</p></div>
+<div class="ethos reveal"><p>Most of what’s here is a work in progress by design. I’m taking it at my own pace, one layer at a time. I want to get the fundamentals right without taking shortcuts through the parts that are supposed to be hard.</p></div>
 <article class="feature reveal" id="rizqlink">
 <div class="feature-copy">
 <small>CTTI · Final-year project · Team lead</small>
@@ -142,6 +146,42 @@ That's the pivot in progress now — from a cybersecurity-first identity toward 
 </div>
 <div class="photo-controls"><span class="counter" aria-live="polite"></span><button class="prev" aria-label="Previous prototype screen">←</button><button class="next" aria-label="Next prototype screen">→</button></div>
 </div></article>
+</div>
+<section id="forge" aria-label="The forge" hidden>
+  <div class="forge-stage">
+    <img class="forge-art" src="assets/images/forge.png" width="1984" height="794" loading="lazy" alt="">
+    <canvas class="forge-gear" aria-hidden="true"></canvas>
+    <button class="forge-actor" type="button" aria-label="Balaj pulling the forge handles. Press to reveal Thor." aria-pressed="false">
+      <canvas width="887" height="887" aria-hidden="true"></canvas>
+    </button>
+    <span class="forge-tip" aria-hidden="true">Scroll to pull ↓</span>
+    <a href="#architecture" class="forge-link forge-left"><small>01 / Software</small>Crypto Toolkit ↗</a>
+    <a href="#handheld" class="forge-link forge-right"><small>02 / Hardware</small>ESP32 handheld ↗</a>
+  </div>
+  <div class="forge-panels">
+    <article id="architecture"><div class="forge-panel"><div class="panel-copy">
+      <small class="panel-kind">01 / Software</small>
+<h3>Crypto Toolkit</h3><p>A unified developer toolkit inspired by CyberChef and OpenSSL. I put encoding, hashing, encryption, key generation and file integrity checks behind one shared Python engine, with a CLI and a local Flask interface.</p>
+<small>Python · Flask · cryptography</small>
+<div class="projectlinks"><a href="https://github.com/Balaj-dev/crypto-toolkit" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a><button class="try" aria-expanded="true" aria-controls="base64">Close demo</button></div>
+<div class="lab" id="base64"><label for="plain">A little encoding demo</label><input id="plain" maxlength="180" value="Hello from Islamabad!" autocomplete="off"><output for="plain" id="encoded"></output><span>Base64 · encoded in your browser</span></div>
+
+    </div></div></article>
+    <article id="handheld"><div class="forge-panel"><div class="panel-copy">
+      <small class="panel-kind">02 / Hardware</small>
+
+<h3>ESP32 handheld</h3>
+<p>I built a handheld console with an OLED display and a keypad, then wrote a small OS for it. It runs Snake and Tetris and remembers where you left off.</p>
+<small>ESP32 · Embedded systems · Save states</small>
+<div class="save-demo"><div><h4>Try a save state</h4><p>A browser sketch of the idea. Move the square to the star. Save a position, move again, then load it back.</p>
+<div class="save-buttons"><button id="save">Save</button><button id="load" disabled>Load</button></div><output id="saved" aria-live="polite"></output></div>
+<div class="device"><canvas width="128" height="80" id="oled" tabindex="0" aria-label="Grid game. Move the square with your arrow keys."></canvas>
+<div class="pad"><button data-go="Up" aria-label="Up">W</button><button data-go="Left" aria-label="Left">A</button><button data-go="Down" aria-label="Down">S</button><button data-go="Right" aria-label="Right">D</button></div></div></div>
+
+    </div></div></article>
+  </div>
+</section>
+<div class="pages wrap projects-list">
 <div class="catalog">
 <nav class="index" aria-label="Five nations">
 <a href="#handheld" data-crest="play">Creativity &amp; spirit</a>
@@ -151,22 +191,6 @@ That's the pivot in progress now — from a cybersecurity-first identity toward 
 <a href="#security" data-crest="shield">Cybersecurity</a>
 </nav>
 <div class="entries">
-<article id="handheld" class="reveal">
-<h3>ESP32 handheld</h3>
-<p>I built a handheld console with an OLED display and a keypad, then wrote a small OS for it. It runs Snake and Tetris and remembers where you left off.</p>
-<small>ESP32 · Embedded systems · Save states</small>
-<div class="save-demo"><div><h4>Try a save state</h4><p>A browser sketch of the idea. Move the square to the star. Save a position, move again, then load it back.</p>
-<div class="save-buttons"><button id="save">Save</button><button id="load" disabled>Load</button></div><output id="saved" aria-live="polite"></output></div>
-<div class="device"><canvas width="128" height="80" id="oled" tabindex="0" aria-label="Grid game. Move the square with your arrow keys."></canvas>
-<div class="pad"><button data-go="Up" aria-label="Up">W</button><button data-go="Left" aria-label="Left">A</button><button data-go="Down" aria-label="Down">S</button><button data-go="Right" aria-label="Right">D</button></div></div></div>
-</article>
-<article class="reveal" id="architecture">
-<div><h3>Crypto Toolkit</h3><p>A unified developer toolkit inspired by CyberChef and OpenSSL. I put encoding, hashing, encryption, key generation and file integrity checks behind one shared Python engine, with a CLI and a local Flask interface.</p>
-<small>Python · Flask · cryptography</small>
-<div class="projectlinks"><a href="https://github.com/Balaj-dev/crypto-toolkit" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a><button class="try" aria-expanded="false" aria-controls="base64">Try Base64</button></div>
-<div class="lab" id="base64" hidden><label for="plain">A little encoding demo</label><input id="plain" maxlength="180" value="Hello from Islamabad!" autocomplete="off"><output for="plain" id="encoded"></output><span>Base64 · encoded in your browser</span></div>
-</div></article>
-
 <article id="blip" class="reveal"><h3>Blip Link <small>planned</small></h3>
 <p>A desktop AI companion I’m planning around Rocky, a little animated character you can click to chat with or call up with a global hotkey. I want to use this project to learn Electron, React and the JavaScript ecosystem.</p>
 <small>Planned stack · Electron · React · Python</small>
@@ -180,7 +204,9 @@ That's the pivot in progress now — from a cybersecurity-first identity toward 
 </div></article>
 
 </div></div>
+</div>
 </section>
+<div class="pages wrap">
 <section id="roadmap" class="reveal"><h2><span>/</span> my roadmap</h2>
 <div class="route"><div><h3>Foundations</h3><p>Linux, networking, operating systems, and Python</p></div>
 <div class="now"><h3>On my desk</h3><p>RizqLink in Flutter and Firebase, alongside JavaScript and Node.js</p></div>

@@ -84,6 +84,8 @@ h3,h4{font:550 clamp(1.65rem,2.1vw,2.25rem)/1.2 Space,sans-serif;letter-spacing:
 .steam i:nth-child(2){left:8px;animation-delay:-.8s}
 .steam i:last-child{left:-10px;animation-delay:-1.5s}
 @keyframes steam{0%{transform:translateY(-18px);opacity:0}20%{opacity:.55}100%{transform:translate(6px,-60px);opacity:0}}
+.projects-intro{padding-block:clamp(80px,8vw,140px) clamp(28px,4vw,60px)}
+.projects-list{padding-bottom:clamp(80px,8vw,140px);border-bottom:1px solid var(--line)}
 .ethos{max-width:670px}
 .catalog{margin-top:64px;display:grid;grid-template-columns:30% 65%;gap:5%;align-items:start}
 .index{position:sticky;top:14vh;display:grid;gap:10px}
